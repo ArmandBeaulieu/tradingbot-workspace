@@ -1,0 +1,192 @@
+2026-02-04 16:33:57 | INFO     | Logging configured
+2026-02-04 16:33:57 | INFO     | ================================================================================
+2026-02-04 16:33:57 | INFO     | ELITE CRYPTO TRADING BOT
+2026-02-04 16:33:57 | INFO     | ML-Powered Algorithmic Trading System
+2026-02-04 16:33:57 | INFO     | ================================================================================
+2026-02-04 16:33:57 | INFO     | Starting backtest...
+2026-02-04 16:33:57 | INFO     | CoinbaseDataFetcher initialized
+2026-02-04 16:33:57 | INFO     | FeatureEngineer initialized
+2026-02-04 16:33:57 | INFO     | Fetching candles for BTC-USD from 2025-08-09 00:33:57.783823 to 2026-02-05 00:33:57.783823
+2026-02-04 16:33:58 | ERROR    | Error fetching candles for BTC-USD: 400 Client Error: Bad Request {"error":"unknown","error_details":"parsing field \"granularity\": \"1h\" is not a valid value","message":"parsing field \"granularity\": \"1h\" is not a valid value"}
+2026-02-04 16:33:58 | INFO     | Starting comprehensive feature engineering...
+2026-02-04 16:33:58 | ERROR    | Fatal error: 'Close'
+Traceback (most recent call last):
+
+  File "C:\mftm\crypto-trading-bot\main.py", line 271, in <module>
+    main()
+    └ <function main at 0x000001D1D16B3920>
+
+> File "C:\mftm\crypto-trading-bot\main.py", line 259, in main
+    backtest()
+    └ <function backtest at 0x000001D1D16B3880>
+
+  File "C:\mftm\crypto-trading-bot\main.py", line 166, in backtest
+    df_features = engineer.engineer_all_features(df, include_labels=False)
+                  │        │                     └ Empty DataFrame
+                  │        │                       Columns: []
+                  │        │                       Index: []
+                  │        └ <function FeatureEngineer.engineer_all_features at 0x000001D1D16B1BC0>
+                  └ <feature_engineering.FeatureEngineer object at 0x000001D1D16BB750>
+
+  File "C:\mftm\crypto-trading-bot\feature_engineering.py", line 271, in engineer_all_features
+    df = self.add_technical_indicators(df)
+         │    │                        └ Empty DataFrame
+         │    │                          Columns: []
+         │    │                          Index: []
+         │    └ <function FeatureEngineer.add_technical_indicators at 0x000001D1D164BF60>
+         └ <feature_engineering.FeatureEngineer object at 0x000001D1D16BB750>
+
+  File "C:\mftm\crypto-trading-bot\feature_engineering.py", line 32, in add_technical_indicators
+    df['SMA_10'] = ta.trend.sma_indicator(df['Close'], window=10)
+    │              │  │     │             └ Empty DataFrame
+    │              │  │     │               Columns: []
+    │              │  │     │               Index: []
+    │              │  │     └ <function sma_indicator at 0x000001D1D16839C0>
+    │              │  └ <module 'ta.trend' from 'C:\\Users\\beaul\\miniconda3\\envs\\mftm_py311\\Lib\\site-packages\\ta\\trend.py'>
+    │              └ <module 'ta' from 'C:\\Users\\beaul\\miniconda3\\envs\\mftm_py311\\Lib\\site-packages\\ta\\__init__.py'>
+    └ Empty DataFrame
+      Columns: []
+      Index: []
+
+  File "C:\Users\beaul\miniconda3\envs\mftm_py311\Lib\site-packages\pandas\core\frame.py", line 3761, in __getitem__
+    indexer = self.columns.get_loc(key)
+              │    │               └ 'Close'
+              │    └ <pandas._libs.properties.AxisProperty object at 0x000001D1AD8C0340>
+              └ Empty DataFrame
+                Columns: []
+                Index: []
+  File "C:\Users\beaul\miniconda3\envs\mftm_py311\Lib\site-packages\pandas\core\indexes\range.py", line 349, in get_loc
+    raise KeyError(key)
+                   └ 'Close'
+
+KeyError: 'Close'
+2026-02-04 16:35:27 | INFO     | Logging configured
+2026-02-04 16:35:27 | INFO     | ================================================================================
+2026-02-04 16:35:27 | INFO     | ELITE CRYPTO TRADING BOT
+2026-02-04 16:35:27 | INFO     | ML-Powered Algorithmic Trading System
+2026-02-04 16:35:27 | INFO     | ================================================================================
+2026-02-04 16:35:27 | INFO     | Starting backtest...
+2026-02-04 16:35:27 | INFO     | CoinbaseDataFetcher initialized
+2026-02-04 16:35:27 | INFO     | FeatureEngineer initialized
+2026-02-04 16:35:27 | INFO     | Loading local data file data\BTC-USD_1h.csv for backtest
+2026-02-04 16:35:27 | INFO     | Starting comprehensive feature engineering...
+2026-02-04 16:35:27 | INFO     | Added 23 technical indicators
+2026-02-04 16:35:27 | SUCCESS  | Feature engineering complete. 65 features created. Dropped 199 rows with NaN
+2026-02-04 16:35:27 | INFO     | RLTradingAgent initialized with PPO
+2026-02-04 16:35:27 | SUCCESS  | RL model loaded from models/rl_trading_agent.zip
+2026-02-04 16:35:27 | INFO     | Starting backtest...
+2026-02-04 16:35:27 | INFO     | CryptoTradingEnv initialized
+2026-02-04 16:35:27 | ERROR    | Fatal error: Error: Unexpected observation shape (60, 68) for Box environment, please use (60, 71) or (n_env, 60, 71) for the observation shape.
+Traceback (most recent call last):
+
+  File "C:\mftm\crypto-trading-bot\main.py", line 297, in <module>
+    main()
+    └ <function main at 0x000001EDE58C36A0>
+
+> File "C:\mftm\crypto-trading-bot\main.py", line 285, in main
+    backtest()
+    └ <function backtest at 0x000001EDE58C3600>
+
+  File "C:\mftm\crypto-trading-bot\main.py", line 198, in backtest
+    results = agent.backtest(df_features, initial_balance=10000)
+              │     │        └                           Open  ...  Month_cos
+              │     │          timestamp                       ...           
+              │     │          2025-08-17 08:00:00  118099.59 ...
+              │     └ <function RLTradingAgent.backtest at 0x000001EDE585B920>
+              └ <models_rl.RLTradingAgent object at 0x000001EDE56FFA10>
+
+  File "C:\mftm\crypto-trading-bot\models_rl.py", line 328, in backtest
+    action, _ = self.predict_action(obs)
+                │    │              └ array([[1.1809959e+05, 1.1848109e+05, 1.1801084e+05, ..., 1.0000000e+00,
+                │    │                        0.0000000e+00, 1.1356028e+05],
+                │    │                       [1.184...
+                │    └ <function RLTradingAgent.predict_action at 0x000001EDE585B880>
+                └ <models_rl.RLTradingAgent object at 0x000001EDE56FFA10>
+
+  File "C:\mftm\crypto-trading-bot\models_rl.py", line 301, in predict_action
+    action, state = self.model.predict(observation, deterministic=deterministic)
+                    │    │     │       │                          └ True
+                    │    │     │       └ array([[1.1809959e+05, 1.1848109e+05, 1.1801084e+05, ..., 1.0000000e+00,
+                    │    │     │                 0.0000000e+00, 1.1356028e+05],
+                    │    │     │                [1.184...
+                    │    │     └ <function BaseAlgorithm.predict at 0x000001EDE5828180>
+                    │    └ <stable_baselines3.ppo.ppo.PPO object at 0x000001EDE3675190>
+                    └ <models_rl.RLTradingAgent object at 0x000001EDE56FFA10>
+
+  File "C:\Users\beaul\miniconda3\envs\mftm_py311\Lib\site-packages\stable_baselines3\common\base_class.py", line 555, in predict
+    return self.policy.predict(observation, state, episode_start, deterministic)
+           │    │      │       │            │      │              └ True
+           │    │      │       │            │      └ None
+           │    │      │       │            └ None
+           │    │      │       └ array([[1.1809959e+05, 1.1848109e+05, 1.1801084e+05, ..., 1.0000000e+00,
+           │    │      │                 0.0000000e+00, 1.1356028e+05],
+           │    │      │                [1.184...
+           │    │      └ <function BasePolicy.predict at 0x000001EDE5819800>
+           │    └ ActorCriticPolicy(
+           │        (features_extractor): FlattenExtractor(
+           │          (flatten): Flatten(start_dim=1, end_dim=-1)
+           │        )
+           │        (pi_featur...
+           └ <stable_baselines3.ppo.ppo.PPO object at 0x000001EDE3675190>
+  File "C:\Users\beaul\miniconda3\envs\mftm_py311\Lib\site-packages\stable_baselines3\common\policies.py", line 346, in predict
+    observation, vectorized_env = self.obs_to_tensor(observation)
+    │                             │    │             └ array([[1.1809959e+05, 1.1848109e+05, 1.1801084e+05, ..., 1.0000000e+00,
+    │                             │    │                       0.0000000e+00, 1.1356028e+05],
+    │                             │    │                      [1.184...
+    │                             │    └ <function BaseModel.obs_to_tensor at 0x000001EDE5819440>
+    │                             └ ActorCriticPolicy(
+    │                                 (features_extractor): FlattenExtractor(
+    │                                   (flatten): Flatten(start_dim=1, end_dim=-1)
+    │                                 )
+    │                                 (pi_featur...
+    └ array([[1.1809959e+05, 1.1848109e+05, 1.1801084e+05, ..., 1.0000000e+00,
+              0.0000000e+00, 1.1356028e+05],
+             [1.184...
+  File "C:\Users\beaul\miniconda3\envs\mftm_py311\Lib\site-packages\stable_baselines3\common\policies.py", line 264, in obs_to_tensor
+    vectorized_env = is_vectorized_observation(observation, self.observation_space)
+                     │                         │            │    └ Box(-inf, inf, (60, 71), float32)
+                     │                         │            └ ActorCriticPolicy(
+                     │                         │                (features_extractor): FlattenExtractor(
+                     │                         │                  (flatten): Flatten(start_dim=1, end_dim=-1)
+                     │                         │                )
+                     │                         │                (pi_featur...
+                     │                         └ array([[1.1809959e+05, 1.1848109e+05, 1.1801084e+05, ..., 1.0000000e+00,
+                     │                                   0.0000000e+00, 1.1356028e+05],
+                     │                                  [1.184...
+                     └ <function is_vectorized_observation at 0x000001EDE57D5F80>
+  File "C:\Users\beaul\miniconda3\envs\mftm_py311\Lib\site-packages\stable_baselines3\common\utils.py", line 399, in is_vectorized_observation
+    return is_vec_obs_func(observation, observation_space)
+           │               │            └ Box(-inf, inf, (60, 71), float32)
+           │               └ array([[1.1809959e+05, 1.1848109e+05, 1.1801084e+05, ..., 1.0000000e+00,
+           │                         0.0000000e+00, 1.1356028e+05],
+           │                        [1.184...
+           └ <function is_vectorized_box_observation at 0x000001EDE57D5C60>
+  File "C:\Users\beaul\miniconda3\envs\mftm_py311\Lib\site-packages\stable_baselines3\common\utils.py", line 266, in is_vectorized_box_observation
+    raise ValueError(
+
+ValueError: Error: Unexpected observation shape (60, 68) for Box environment, please use (60, 71) or (n_env, 60, 71) for the observation shape.
+2026-02-04 16:36:31 | INFO     | Logging configured
+2026-02-04 16:36:31 | INFO     | ================================================================================
+2026-02-04 16:36:31 | INFO     | ELITE CRYPTO TRADING BOT
+2026-02-04 16:36:31 | INFO     | ML-Powered Algorithmic Trading System
+2026-02-04 16:36:31 | INFO     | ================================================================================
+2026-02-04 16:36:31 | INFO     | Starting backtest...
+2026-02-04 16:36:31 | INFO     | CoinbaseDataFetcher initialized
+2026-02-04 16:36:31 | INFO     | FeatureEngineer initialized
+2026-02-04 16:36:31 | INFO     | Loading local data file data\BTC-USD_1h.csv for backtest
+2026-02-04 16:36:31 | INFO     | Starting comprehensive feature engineering...
+2026-02-04 16:36:31 | INFO     | Added 23 technical indicators
+2026-02-04 16:36:31 | SUCCESS  | Feature engineering complete. 65 features created. Dropped 199 rows with NaN
+2026-02-04 16:36:31 | INFO     | RLTradingAgent initialized with PPO
+2026-02-04 16:36:31 | SUCCESS  | RL model loaded from models/rl_trading_agent.zip
+2026-02-04 16:36:31 | INFO     | Starting backtest...
+2026-02-04 16:36:31 | WARNING  | Padded dataframe with 3 zero columns to match model feature size
+2026-02-04 16:36:31 | INFO     | CryptoTradingEnv initialized
+2026-02-04 16:36:34 | SUCCESS  | Backtest complete!
+2026-02-04 16:36:34 | INFO     | Total Return: 0.00%
+2026-02-04 16:36:34 | INFO     | Total Trades: 0
+2026-02-04 16:36:34 | INFO     | Backtest Results:
+2026-02-04 16:36:34 | INFO     |   Total Return: 0.00%
+2026-02-04 16:36:34 | INFO     |   Total Profit: $0.00
+2026-02-04 16:36:34 | INFO     |   Number of Trades: 0
+2026-02-04 16:36:34 | INFO     |   Final Balance: $10000.00
